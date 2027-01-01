@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F1 BoxBox: how often does the undercut work?</title>
+<meta name="description" content="How often the undercut works in F1, using lap times from 2023 onwards.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23e10613'/%3E%3C/svg%3E">
+<link rel="preload" href="Geist.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+  // Runs before the page is drawn, so a saved dark mode does not flash white first.
+  try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? "light"; } catch {}
+</script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <div class="top">
+    <span>F1 BoxBox</span>
+    <button type="button" id="theme" role="switch" aria-checked="false">Dark mode<i></i></button>
+  </div>
+
+  <header>
+    <h1 id="headline">How often does the undercut work?</h1>
+    <div class="slider">
+      <label for="gap">Gap to the car in front (drag it)</label>
+      <input id="gap" type="range" min="0.5" max="4.5" step="0.1" value="0.8">
+      <div class="ends"><span>0.5 s</span><span id="basis"></span><span>4.5 s</span></div>
+    </div>
+    <p class="lede">An undercut is when you pit before the car in front, make up time on fresh tyres, and come out ahead once they've stopped too. I went through lap times back to 2023 to see how often it comes off.</p>
+  </header>
+
+  <form class="filters" aria-label="Filters">
+    <fieldset><legend>Season</legend><div id="seasons"></div></fieldset>
+    <label>Circuit <select id="circuit"></select></label>
+    <output id="scope"></output>
+  </form>
+
+  <section aria-labelledby="h-chart">
+    <h2 id="h-chart">Every attempt</h2>
+    <p class="note">The higher the dot, the more time the car gained. Anything over the line got past. The grey strip is the gap you picked above.</p>
+    <div id="chart"></div>
+  </section>
+
+  <section class="carousel" aria-roledescription="carousel" aria-labelledby="h-story">
+    <div class="bar">
+      <h2 id="h-story">What makes the difference</h2>
+      <div class="controls"><output></output><button type="button" data-step="-1" aria-label="Previous">←</button><button type="button" data-step="1" aria-label="Next">→</button></div>
+    </div>
+    <div class="rail wide" tabindex="0" role="group" aria-label="Findings. Swipe or use the arrow keys.">
+      <article class="slide" id="slide-gap"><h3>How close you are</h3><div class="columns" id="bands"></div><p>How often it worked, by seconds behind</p></article>
+      <article class="slide" id="slide-reply"><h3>How long they stay out</h3><div class="columns" id="replies"></div><p>How often it worked, by laps until the other car pits</p></article>
+      <article class="slide" id="slide-tracks"><h3>Which track you're at</h3><div id="circuits"></div><p>Median seconds gained. Some of these come from fewer than ten attempts, so don't read much into the order.</p></article>
+    </div>
+  </section>
+
+  <section class="carousel" aria-roledescription="carousel" aria-labelledby="h-moves" id="moves-section">
+    <div class="bar">
+      <h2 id="h-moves">Some good ones</h2>
+      <div class="controls"><output></output><button type="button" data-step="-1" aria-label="Previous">←</button><button type="button" data-step="1" aria-label="Next">→</button></div>
+    </div>
+    <div class="rail" id="moves" tabindex="0" role="group" aria-label="Good undercuts. Swipe or use the arrow keys."></div>
+  </section>
+
+  <section class="more">
+    <details>
+      <summary>Full list</summary>
+      <div class="scroll"><table>
+        <thead><tr><th>Race</th><th class="r">Lap</th><th>Attacker</th><th>On</th><th class="r">Gap</th><th class="r">Gained</th><th>Result</th></tr></thead>
+        <tbody id="table"></tbody>
+      </table></div>
+    </details>
+    <details>
+      <summary>How I counted</summary>
+      <div class="method">
+      <p>It's an attempt if a car less than 5 seconds behind another pits first, and the one in front comes in within the next five laps. If the first car is ahead after both have done their out-laps, it worked.</p>
+      <p>Teams don't do this at random. They go for it when they think it'll work, and the car in front often pits early to cover. So this is a record of what happened, and you can't read it as the odds for any given car.</p>
+      <p id="ranges"></p>
+      <p>Slow stops and 5-second penalties are in the numbers too. Taking them out moves the overall figure by less than a point. I did leave them out of the good ones above.</p>
+      <p id="left-out"></p>
+      <p id="incomplete"></p>
+      <p>The timing data is from <a href="https://openf1.org">OpenF1</a>. The code is on <a href="https://github.com/Lament99/f1-BoxBox">GitHub</a>. This is a personal project and has nothing to do with Formula 1 itself.</p>
+      </div>
+    </details>
+  </section>
+</main>
+<div id="tip" role="presentation"></div>
+<noscript>This page needs JavaScript to draw the charts.</noscript>
+</body>
+</html>
